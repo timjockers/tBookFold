@@ -1,11 +1,9 @@
 # tBookFold 📖✨
 
 A simple Python tool to convert black-and-white images into custom **book folding patterns**.
-<br>
-<p align="center">
-  <img src="assets/ornament_faltmuster.jpg" alt="Book Fold Pattern" width="53%">
-  <img src="assets/ornament_folded.jpeg" alt="Folded Book Result" width="45%">
-</p>
+<br><br>
+<img src="assets/ornament_folded.jpeg" alt="Folded Book Result" width="500">
+
 
 ## 🚀 Getting Started
 
