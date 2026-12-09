@@ -2,7 +2,7 @@
 
 A simple Python tool to convert black-and-white images into custom **book folding patterns**.
 <br>
-<img src="examples/example_faltmuster.jpg" alt="Folded Book Result" width="500">
+<img src="assets/ornament_faltmuster.jpg" alt="Folded Book Result" width="500">
 
 ## 🚀 Getting Started
 
