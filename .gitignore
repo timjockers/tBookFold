@@ -8,4 +8,6 @@
 !assets/
 !assets/**
 !README.md
-!index.html
+
+!docs/
+!docs/**
