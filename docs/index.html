@@ -4,24 +4,58 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>tBookFold</title>
-        
-        <meta name="description" content="tBookFold Web App">
+        <meta name="description" content="Create book-folding guides in your browser.">
         <link rel="canonical" href="https://timjockers.github.io/tBookFold/">
-        
+
         <meta property="og:locale" content="en_US">
         <meta property="og:site_name" content="tBookFold">
         <meta property="og:type" content="website">
         <meta property="og:title" content="tBookFold Web App">
-        <meta property="og:description" content="A web-based tool to create Bookfold Patterns.">
+        <meta property="og:description" content="A web-based tool to create book-fold patterns.">
         <meta property="og:url" content="https://timjockers.github.io/tBookFold/">
-        <meta property="og:image" content="https://timjockers.github.io/tBookFold/missing.png">
 
         <link rel="stylesheet" href="style.css">
+        <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
         <script src="script.js" defer></script>
-
-        <link rel="icon" href="assets/missing.svg" type="image/svg+xml">
     </head>
     <body>
-        <h1>tBookFold Web App</h1>
+        <main class="app">
+            <header>
+                <h1>tBookFold</h1>
+                <p>Create a landscape book-folding guide from an image.</p>
+            </header>
+
+            <form id="guide-form">
+                <div class="field">
+                    <label for="image">Image</label>
+                    <input id="image" name="image" type="file" accept="image/*" required>
+                    <img id="preview" alt="Selected image preview" hidden>
+                </div>
+
+                <div class="grid">
+                    <div class="field">
+                        <label for="page-start">First page</label>
+                        <input id="page-start" name="pageStart" type="number" min="1" step="1" value="1" required>
+                    </div>
+                    <div class="field">
+                        <label for="page-stop">Last page</label>
+                        <input id="page-stop" name="pageStop" type="number" min="1" step="1" value="100" required>
+                    </div>
+                    <div class="field">
+                        <label for="height">Book height (mm)</label>
+                        <input id="height" name="heightMm" type="number" min="0.1" step="0.1" value="200" required>
+                    </div>
+                </div>
+
+                <p class="hint">The image is mapped across odd-numbered pages. A 5 mm bar represents each page, with 2 mm between bars.</p>
+                <button id="create" type="submit">Create PDF</button>
+                <p id="status" role="status" aria-live="polite"></p>
+            </form>
+
+            <section id="result" hidden>
+                <a id="download" download>Download PDF</a>
+                <a id="open" target="_blank" rel="noopener">Open PDF</a>
+            </section>
+        </main>
     </body>
 </html>
