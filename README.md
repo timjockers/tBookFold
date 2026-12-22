@@ -12,8 +12,9 @@ Visit the Web App: [timjockers.github.io/tBookFold](https://timjockers.github.io
 
 <table>
   <tr>
-    <th width="50%">Original Image</th>
-    <th width="50%">Generated Fold Pattern (Page 1)</th>
+    <th width="33%">Original Image</th>
+    <th width="33%">Generated Fold Pattern (Page 1)</th>
+    <th width="33%">Folded Book</th>
   </tr>
   <tr>
     <td align="center">
@@ -23,7 +24,7 @@ Visit the Web App: [timjockers.github.io/tBookFold](https://timjockers.github.io
       <img src="assets/ornament_faltmuster.jpg" alt="First page of created PDF" width="100%">
     </td>
     <td align="center">
-      <img src="assets/ornament_folded.jpeg" alt="Folded Ornament" width="100%">
+      <img src="assets/ornament_folded.jpeg" alt="Folded Book" width="100%">
     </td>
   </tr>
 </table>
