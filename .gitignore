@@ -6,7 +6,8 @@
 !examples/
 !examples/**
 !assets/
-!assets/**
+!assets/*.jpeg
+!assets/*.jpg
 !README.md
 
 !docs/
