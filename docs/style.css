@@ -12,10 +12,7 @@
 body {
     min-height: 100vh;
     margin: 0;
-    background:
-        radial-gradient(circle at 12% 8%, rgb(219 234 254 / 80%), transparent 30rem),
-        radial-gradient(circle at 88% 92%, rgb(224 231 255 / 75%), transparent 32rem),
-        #f7f9fc;
+    background: #f7f9fc;
 }
 
 .matching-stand-button {
