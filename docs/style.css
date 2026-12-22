@@ -11,6 +11,32 @@ body {
     margin: 0;
 }
 
+.matching-stand-button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1000;
+    max-width: calc(100% - 32px);
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    font: inherit;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgb(37 99 235 / 25%);
+}
+
+.matching-stand-button:hover {
+    background: #1d4ed8;
+}
+
+.matching-stand-button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
 .app {
     width: min(680px, calc(100% - 32px));
     margin: 48px auto;
