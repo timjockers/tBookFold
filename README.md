@@ -28,3 +28,6 @@ Visit the Web App: [timjockers.github.io/tBookFold](https://timjockers.github.io
     </td>
   </tr>
 </table>
+
+## tBookStand
+3D Print a matching Book Stand. View 3D models on Makerworld: [makerworld.com/en/models/3882706-tbookstand](https://makerworld.com/en/models/3882706-tbookstand)
