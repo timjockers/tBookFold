@@ -42,6 +42,7 @@
                     <label for="image">Image</label>
                     <input id="image" name="image" type="file" accept="image/*" required>
                     <img id="preview" alt="Selected image preview" hidden>
+                    <button id="adjust-image" class="secondary-button" type="button" hidden>Adjust</button>
                 </div>
 
                 <div class="grid">
@@ -69,5 +70,19 @@
                 <a id="open" target="_blank" rel="noopener">Open PDF</a>
             </section>
         </main>
+        <dialog id="crop-dialog" aria-labelledby="crop-title">
+            <div class="crop-dialog-content">
+                <div class="crop-dialog-header">
+                    <h2 id="crop-title">Adjust image</h2>
+                    <button id="crop-close" class="icon-button" type="button" aria-label="Close">×</button>
+                </div>
+                <p>Drag the crop area or use a corner handle to resize it.</p>
+                <canvas id="crop-canvas" width="800" height="500"></canvas>
+                <div class="crop-dialog-actions">
+                    <button id="crop-cancel" class="secondary-button" type="button">Cancel</button>
+                    <button id="crop-apply" type="button">Apply crop</button>
+                </div>
+            </div>
+        </dialog>
     </body>
 </html>
