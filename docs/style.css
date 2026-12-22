@@ -116,6 +116,10 @@ button:disabled {
 
 #status {
     min-height: 1.2em;
+    color: #15803d;
+}
+
+#status.error {
     color: #b91c1c;
 }
 

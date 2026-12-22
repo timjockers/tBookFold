@@ -12,6 +12,11 @@ const openLink = document.querySelector("#open");
 let previewUrl = null;
 let pdfUrl = null;
 
+function setStatus(message, isError = false) {
+    status.textContent = message;
+    status.classList.toggle("error", isError);
+}
+
 const MM = 72 / 25.4;
 const A4_LANDSCAPE = [841.89, 595.28];
 
@@ -152,7 +157,7 @@ function createPdf(image, pageNumbers, heightMm) {
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    status.textContent = "";
+    setStatus("");
     result.hidden = true;
 
     const file = imageInput.files[0];
@@ -161,26 +166,26 @@ form.addEventListener("submit", async (event) => {
     const heightMm = Number(document.querySelector("#height").value);
 
     if (!file) {
-        status.textContent = "Please select an image.";
+        setStatus("Please select an image.", true);
         return;
     }
     if (!Number.isInteger(pageStart) || pageStart < 1 || !Number.isInteger(pageStop) || pageStop < pageStart) {
-        status.textContent = "Page start and stop must be positive, ordered integers.";
+        setStatus("Page start and stop must be positive, ordered integers.", true);
         return;
     }
     if (!(heightMm > 0)) {
-        status.textContent = "Book height must be greater than zero.";
+        setStatus("Book height must be greater than zero.", true);
         return;
     }
 
     const pageNumbers = oddPageNumbers(pageStart, pageStop);
     if (!pageNumbers.length) {
-        status.textContent = "The page range must include at least one odd page.";
+        setStatus("The page range must include at least one odd page.", true);
         return;
     }
 
     if (!window.jspdf) {
-        status.textContent = "PDF library is still loading. Please try again.";
+        setStatus("PDF library is still loading. Please try again.", true);
         return;
     }
 
@@ -197,9 +202,9 @@ form.addEventListener("submit", async (event) => {
         downloadLink.download = `${file.name.replace(/\.[^.]+$/, "")}_faltmuster.pdf`;
         openLink.href = pdfUrl;
         result.hidden = false;
-        status.textContent = "PDF created.";
+        setStatus("PDF created.");
     } catch (error) {
-        status.textContent = error instanceof Error ? error.message : "Unable to create the PDF.";
+        setStatus(error instanceof Error ? error.message : "Unable to create the PDF.", true);
     } finally {
         createButton.disabled = false;
         createButton.textContent = "Create PDF";
