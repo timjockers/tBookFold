@@ -182,6 +182,98 @@ input[type="file"]::file-selector-button {
     background: #f9fafb;
 }
 
+.secondary-button {
+    width: fit-content;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid #c7d2fe;
+    border-radius: 9px;
+    background: #fff;
+    color: #4338ca;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#adjust-image {
+    margin-top: 2px;
+}
+
+#crop-dialog {
+    width: min(880px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 24px 80px rgb(15 23 42 / 35%);
+}
+
+#crop-dialog::backdrop {
+    background: rgb(15 23 42 / 65%);
+    backdrop-filter: blur(4px);
+}
+
+.crop-dialog-content {
+    padding: 24px;
+}
+
+.crop-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.crop-dialog-header h2 {
+    margin: 0;
+    color: #172033;
+}
+
+.crop-dialog-content > p {
+    margin: 8px 0 16px;
+    color: #667085;
+}
+
+.icon-button {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #f2f4f7;
+    color: #344054;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#crop-canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #111827;
+    touch-action: none;
+    cursor: move;
+}
+
+.crop-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#crop-apply {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #4f46e5;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .hint {
     margin: 22px 0;
     padding: 14px 16px;
@@ -297,6 +389,18 @@ button:disabled {
 
     #result:not([hidden]) {
         flex-direction: column;
+    }
+
+    .crop-dialog-content {
+        padding: 18px;
+    }
+
+    .crop-dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .crop-dialog-actions button {
+        width: 100%;
     }
 }
 
