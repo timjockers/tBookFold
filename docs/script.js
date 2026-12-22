@@ -8,9 +8,21 @@ const createButton = document.querySelector("#create");
 const result = document.querySelector("#result");
 const downloadLink = document.querySelector("#download");
 const openLink = document.querySelector("#open");
+const adjustButton = document.querySelector("#adjust-image");
+const cropDialog = document.querySelector("#crop-dialog");
+const cropCanvas = document.querySelector("#crop-canvas");
+const cropClose = document.querySelector("#crop-close");
+const cropCancel = document.querySelector("#crop-cancel");
+const cropApply = document.querySelector("#crop-apply");
+const cropContext = cropCanvas.getContext("2d");
 
 let previewUrl = null;
 let pdfUrl = null;
+let croppedBlob = null;
+let cropImage = null;
+let cropBounds = null;
+let cropSelection = null;
+let cropInteraction = null;
 
 function setStatus(message, isError = false) {
     status.textContent = message;
@@ -22,9 +34,11 @@ const A4_LANDSCAPE = [841.89, 595.28];
 
 imageInput.addEventListener("change", () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
+    croppedBlob = null;
     previewUrl = imageInput.files[0] ? URL.createObjectURL(imageInput.files[0]) : null;
     preview.src = previewUrl || "";
     preview.hidden = !previewUrl;
+    adjustButton.hidden = !previewUrl;
 });
 
 function loadImage(file) {
@@ -155,12 +169,168 @@ function createPdf(image, pageNumbers, heightMm) {
     return pdf;
 }
 
+function containedImageBounds(image) {
+    const scale = Math.min(cropCanvas.width / image.naturalWidth, cropCanvas.height / image.naturalHeight);
+    const width = image.naturalWidth * scale;
+    const height = image.naturalHeight * scale;
+    return { x: (cropCanvas.width - width) / 2, y: (cropCanvas.height - height) / 2, width, height, scale };
+}
+
+function clamp(value, minimum, maximum) {
+    return Math.min(Math.max(value, minimum), maximum);
+}
+
+function drawCropCanvas() {
+    if (!cropImage || !cropBounds || !cropSelection) return;
+    cropContext.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+    cropContext.fillStyle = "#111827";
+    cropContext.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+    cropContext.drawImage(cropImage, cropBounds.x, cropBounds.y, cropBounds.width, cropBounds.height);
+
+    const { x, y, width, height } = cropBounds;
+    const selection = cropSelection;
+    cropContext.fillStyle = "rgba(17, 24, 39, 0.58)";
+    cropContext.fillRect(x, y, width, selection.y - y);
+    cropContext.fillRect(x, selection.y, selection.x - x, selection.height);
+    cropContext.fillRect(selection.x + selection.width, selection.y, x + width - selection.x - selection.width, selection.height);
+    cropContext.fillRect(x, selection.y + selection.height, width, y + height - selection.y - selection.height);
+
+    cropContext.strokeStyle = "#fff";
+    cropContext.lineWidth = 2;
+    cropContext.strokeRect(selection.x, selection.y, selection.width, selection.height);
+    cropContext.fillStyle = "#fff";
+    for (const [handleX, handleY] of [
+        [selection.x, selection.y],
+        [selection.x + selection.width, selection.y],
+        [selection.x, selection.y + selection.height],
+        [selection.x + selection.width, selection.y + selection.height]
+    ]) {
+        cropContext.beginPath();
+        cropContext.arc(handleX, handleY, 7, 0, Math.PI * 2);
+        cropContext.fill();
+    }
+}
+
+function canvasPoint(event) {
+    const rect = cropCanvas.getBoundingClientRect();
+    return {
+        x: (event.clientX - rect.left) * cropCanvas.width / rect.width,
+        y: (event.clientY - rect.top) * cropCanvas.height / rect.height
+    };
+}
+
+function cornerAt(point) {
+    const corners = {
+        nw: [cropSelection.x, cropSelection.y],
+        ne: [cropSelection.x + cropSelection.width, cropSelection.y],
+        sw: [cropSelection.x, cropSelection.y + cropSelection.height],
+        se: [cropSelection.x + cropSelection.width, cropSelection.y + cropSelection.height]
+    };
+    return Object.keys(corners).find((name) => {
+        const [x, y] = corners[name];
+        return Math.hypot(point.x - x, point.y - y) <= 16;
+    });
+}
+
+cropCanvas.addEventListener("pointerdown", (event) => {
+    const point = canvasPoint(event);
+    const corner = cornerAt(point);
+    if (corner) {
+        cropInteraction = { type: "resize", corner, point };
+    } else if (
+        point.x >= cropSelection.x &&
+        point.x <= cropSelection.x + cropSelection.width &&
+        point.y >= cropSelection.y &&
+        point.y <= cropSelection.y + cropSelection.height
+    ) {
+        cropInteraction = { type: "move", point };
+    }
+    if (cropInteraction) cropCanvas.setPointerCapture(event.pointerId);
+});
+
+cropCanvas.addEventListener("pointermove", (event) => {
+    if (!cropInteraction) return;
+    const point = canvasPoint(event);
+    const bounds = cropBounds;
+    if (cropInteraction.type === "move") {
+        const dx = point.x - cropInteraction.point.x;
+        const dy = point.y - cropInteraction.point.y;
+        cropSelection.x = clamp(cropSelection.x + dx, bounds.x, bounds.x + bounds.width - cropSelection.width);
+        cropSelection.y = clamp(cropSelection.y + dy, bounds.y, bounds.y + bounds.height - cropSelection.height);
+        cropInteraction.point = point;
+    } else {
+        const right = cropSelection.x + cropSelection.width;
+        const bottom = cropSelection.y + cropSelection.height;
+        const corner = cropInteraction.corner;
+        if (corner.includes("w")) {
+            cropSelection.x = clamp(point.x, bounds.x, right - 30);
+            cropSelection.width = right - cropSelection.x;
+        }
+        if (corner.includes("e")) {
+            cropSelection.width = clamp(point.x - cropSelection.x, 30, bounds.x + bounds.width - cropSelection.x);
+        }
+        if (corner.includes("n")) {
+            cropSelection.y = clamp(point.y, bounds.y, bottom - 30);
+            cropSelection.height = bottom - cropSelection.y;
+        }
+        if (corner.includes("s")) {
+            cropSelection.height = clamp(point.y - cropSelection.y, 30, bounds.y + bounds.height - cropSelection.y);
+        }
+    }
+    drawCropCanvas();
+});
+
+cropCanvas.addEventListener("pointerup", () => { cropInteraction = null; });
+
+async function openCropDialog() {
+    const source = croppedBlob || imageInput.files[0];
+    if (!source) return;
+    cropImage = await loadImage(source);
+    cropBounds = containedImageBounds(cropImage);
+    const insetX = cropBounds.width * 0.05;
+    const insetY = cropBounds.height * 0.05;
+    cropSelection = {
+        x: cropBounds.x + insetX,
+        y: cropBounds.y + insetY,
+        width: cropBounds.width - insetX * 2,
+        height: cropBounds.height - insetY * 2
+    };
+    drawCropCanvas();
+    cropDialog.showModal();
+}
+
+adjustButton.addEventListener("click", openCropDialog);
+cropClose.addEventListener("click", () => cropDialog.close());
+cropCancel.addEventListener("click", () => cropDialog.close());
+
+cropApply.addEventListener("click", () => {
+    const sourceX = (cropSelection.x - cropBounds.x) / cropBounds.scale;
+    const sourceY = (cropSelection.y - cropBounds.y) / cropBounds.scale;
+    const sourceWidth = cropSelection.width / cropBounds.scale;
+    const sourceHeight = cropSelection.height / cropBounds.scale;
+    const outputCanvas = document.createElement("canvas");
+    outputCanvas.width = Math.max(1, Math.round(sourceWidth));
+    outputCanvas.height = Math.max(1, Math.round(sourceHeight));
+    outputCanvas.getContext("2d").drawImage(
+        cropImage, sourceX, sourceY, sourceWidth, sourceHeight,
+        0, 0, outputCanvas.width, outputCanvas.height
+    );
+    outputCanvas.toBlob((blob) => {
+        if (!blob) return;
+        croppedBlob = blob;
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(blob);
+        preview.src = previewUrl;
+        cropDialog.close();
+    }, "image/png");
+});
+
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
     setStatus("");
     result.hidden = true;
 
-    const file = imageInput.files[0];
+    const file = croppedBlob || imageInput.files[0];
     const pageStart = Number(document.querySelector("#page-start").value);
     const pageStop = Number(document.querySelector("#page-stop").value);
     const heightMm = Number(document.querySelector("#height").value);
@@ -199,7 +369,8 @@ form.addEventListener("submit", async (event) => {
         if (pdfUrl) URL.revokeObjectURL(pdfUrl);
         pdfUrl = URL.createObjectURL(blob);
         downloadLink.href = pdfUrl;
-        downloadLink.download = `${file.name.replace(/\.[^.]+$/, "")}_faltmuster.pdf`;
+        const sourceName = imageInput.files[0].name;
+        downloadLink.download = `${sourceName.replace(/\.[^.]+$/, "")}_faltmuster.pdf`;
         openLink.href = pdfUrl;
         result.hidden = false;
         setStatus("PDF created.");
