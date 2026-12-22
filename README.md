@@ -1,8 +1,8 @@
-# [tBookFold](https://timjockers.github.io/tBookFold/) 📖✨
+# [tBookFold](https://timjockers.github.io/tBookFold/)
 
 A simple Web App to convert black-and-white images into custom **book folding patterns**.
 <br><br>
-<img src="assets/ornament_folded.jpeg" alt="Folded Book Result" width="500">
+<img src="assets/home_bottom.jpeg" alt="Folded Book Result" width="500">
 
 
 Visit the Web App: [timjockers.github.io/tBookFold](https://timjockers.github.io/tBookFold/)
@@ -20,7 +20,10 @@ Visit the Web App: [timjockers.github.io/tBookFold](https://timjockers.github.io
       <img src="examples/ornament.jpg" alt="Original Ornament Image" width="100%">
     </td>
     <td align="center">
-      <img src="examples/example_faltmuster.jpg" alt="First page of created PDF" width="100%">
+      <img src="assets/ornament_faltmuster.jpg" alt="First page of created PDF" width="100%">
+    </td>
+    <td align="center">
+      <img src="assets/ornament_folded.jpeg" alt="Folded Ornament" width="100%">
     </td>
   </tr>
 </table>
