@@ -18,7 +18,7 @@ Visit the Web App: [timjockers.github.io/tBookFold](https://timjockers.github.io
   </tr>
   <tr>
     <td align="center">
-      <img src="examples/ornament.jpg" alt="Original Ornament Image" width="100%">
+      <img src="assets/ornament.jpg" alt="Original Ornament Image" width="100%">
     </td>
     <td align="center">
       <img src="assets/ornament_faltmuster.jpg" alt="First page of created PDF" width="100%">
