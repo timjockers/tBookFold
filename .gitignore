@@ -1,8 +1,6 @@
 *
 
 !.gitignore
-!bookfold.py
-!requirements.txt
 !examples/
 !examples/**
 !assets/
