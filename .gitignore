@@ -1,8 +1,6 @@
 *
 
 !.gitignore
-!examples/
-!examples/**
 !assets/
 !assets/*.jpeg
 !assets/*.jpg
