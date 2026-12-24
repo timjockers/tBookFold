@@ -15,10 +15,10 @@ body {
     background: #f7f9fc;
 }
 
+.source-code-button,
 .matching-stand-button {
     position: absolute;
     top: 22px;
-    right: 24px;
     z-index: 1000;
     display: inline-flex;
     align-items: center;
@@ -37,6 +37,46 @@ body {
     text-decoration: none;
     box-shadow: 0 8px 24px rgb(23 32 51 / 18%);
     transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.source-code-button {
+    left: 24px;
+}
+
+.matching-stand-button {
+    right: 24px;
+}
+
+.source-button-hover {
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.source-button-hover svg {
+    width: 26px;
+    height: 26px;
+}
+
+.source-code-button:hover .source-button-default,
+.source-code-button:focus-visible .source-button-default {
+    display: none;
+}
+
+.source-code-button:hover .source-button-hover,
+.source-code-button:focus-visible .source-button-hover {
+    display: inline-flex;
+}
+
+.source-code-button:hover {
+    background: #29354e;
+    box-shadow: 0 10px 28px rgb(23 32 51 / 24%);
+    transform: translateY(-1px);
+}
+
+.source-code-button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
 }
 
 .stand-button-hover {
@@ -358,15 +398,20 @@ button:disabled {
 }
 
 @media (max-width: 600px) {
-    .matching-stand-button {
+    .source-code-button {
         top: 12px;
+        left: 12px;
+    }
+
+    .matching-stand-button {
+        top: 66px;
         right: 12px;
         max-width: calc(100% - 24px);
     }
 
     .app {
         width: calc(100% - 24px);
-        margin: 76px auto 24px;
+        margin: 128px auto 24px;
         border-radius: 16px;
     }
 
