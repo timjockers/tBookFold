@@ -113,16 +113,13 @@ body {
     flex: 0 0 16px;
 }
 
-.site-footer a + a::before {
-    content: "";
-    width: 1px;
-    height: 16px;
-    margin-right: 16px;
-    background: #98a2b3;
-}
-
 .site-footer a:visited {
     color: #0563c1;
+}
+
+.site-footer-copyright {
+    color: #667085;
+    white-space: nowrap;
 }
 
 .site-footer a:focus-visible {
