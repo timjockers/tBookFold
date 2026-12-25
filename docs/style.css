@@ -91,6 +91,11 @@ body {
 .site-footer {
     width: min(760px, calc(100% - 40px));
     margin: -24px auto 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
     text-align: center;
 }
 
@@ -106,6 +111,14 @@ body {
     width: 16px;
     height: 16px;
     flex: 0 0 16px;
+}
+
+.site-footer a + a::before {
+    content: "";
+    width: 1px;
+    height: 16px;
+    margin-right: 16px;
+    background: #98a2b3;
 }
 
 .site-footer a:visited {
