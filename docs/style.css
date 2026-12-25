@@ -15,7 +15,6 @@ body {
     background: #f7f9fc;
 }
 
-.source-code-button,
 .matching-stand-button {
     position: absolute;
     top: 22px;
@@ -39,54 +38,8 @@ body {
     transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
-.source-code-button {
-    left: 24px;
-    width: 150px;
-    height: 36px;
-    padding: 6px 12px;
-    border-color: #172033;
-    background: #eef2f7;
-    color: #172033;
-    font-size: 0.75rem;
-    font-weight: 600;
-    box-shadow: 0 4px 14px rgb(23 32 51 / 12%);
-    backdrop-filter: blur(8px);
-}
-
 .matching-stand-button {
     right: 24px;
-}
-
-.source-button-hover {
-    display: none;
-    align-items: center;
-    justify-content: center;
-}
-
-.source-button-hover svg {
-    width: 26px;
-    height: 26px;
-}
-
-.source-code-button:hover .source-button-default,
-.source-code-button:focus-visible .source-button-default {
-    display: none;
-}
-
-.source-code-button:hover .source-button-hover,
-.source-code-button:focus-visible .source-button-hover {
-    display: inline-flex;
-}
-
-.source-code-button:hover {
-    background: #fff;
-    box-shadow: 0 6px 16px rgb(23 32 51 / 16%);
-    transform: translateY(-1px);
-}
-
-.source-code-button:focus-visible {
-    outline: 3px solid #93c5fd;
-    outline-offset: 3px;
 }
 
 .stand-button-hover {
@@ -133,6 +86,26 @@ body {
     border-radius: 20px;
     box-shadow: 0 24px 70px rgb(31 41 55 / 10%);
     backdrop-filter: blur(12px);
+}
+
+.site-footer {
+    width: min(760px, calc(100% - 40px));
+    margin: -24px auto 32px;
+    text-align: center;
+}
+
+.site-footer a {
+    color: #0563c1;
+    text-decoration: underline;
+}
+
+.site-footer a:visited {
+    color: #0563c1;
+}
+
+.site-footer a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
 }
 
 header {
@@ -408,11 +381,6 @@ button:disabled {
 }
 
 @media (max-width: 600px) {
-    .source-code-button {
-        top: 12px;
-        left: 12px;
-    }
-
     .matching-stand-button {
         top: 12px;
         right: 12px;
@@ -424,6 +392,11 @@ button:disabled {
         width: calc(100% - 24px);
         margin: 76px auto 24px;
         border-radius: 16px;
+    }
+
+    .site-footer {
+        width: calc(100% - 24px);
+        margin: -8px auto 24px;
     }
 
     header {
