@@ -68,7 +68,11 @@ selectExampleButton.addEventListener("click", async () => {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "example-option";
-            button.textContent = filename;
+            button.setAttribute("aria-label", "Select example");
+            const image = document.createElement("img");
+            image.src = `assets/examples/${encodeURIComponent(filename)}`;
+            image.alt = "";
+            button.append(image);
             button.addEventListener("click", () => selectExample(filename));
             exampleList.append(button);
         }
