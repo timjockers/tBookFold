@@ -40,7 +40,10 @@
             <form id="guide-form">
                 <div class="field">
                     <label for="image">Image</label>
-                    <input id="image" name="image" type="file" accept="image/*" required>
+                    <div class="image-actions">
+                        <input id="image" name="image" type="file" accept="image/*">
+                        <button id="select-example" class="secondary-button" type="button">Select example</button>
+                    </div>
                     <img id="preview" alt="Selected image preview" hidden>
                     <button id="adjust-image" class="secondary-button" type="button" hidden>Adjust</button>
                 </div>
@@ -105,6 +108,15 @@
                     <button id="crop-cancel" class="secondary-button" type="button">Cancel</button>
                     <button id="crop-apply" type="button">Apply crop</button>
                 </div>
+            </div>
+        </dialog>
+        <dialog id="example-dialog" aria-labelledby="example-title">
+            <div class="example-dialog-content">
+                <div class="example-dialog-header">
+                    <h2 id="example-title">Select an example</h2>
+                    <button id="example-close" class="icon-button" type="button" aria-label="Close">×</button>
+                </div>
+                <div id="example-list" class="example-list" aria-live="polite"></div>
             </div>
         </dialog>
     </body>
