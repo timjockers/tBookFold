@@ -15,6 +15,10 @@ const cropClose = document.querySelector("#crop-close");
 const cropCancel = document.querySelector("#crop-cancel");
 const cropApply = document.querySelector("#crop-apply");
 const cropContext = cropCanvas.getContext("2d");
+const selectExampleButton = document.querySelector("#select-example");
+const exampleDialog = document.querySelector("#example-dialog");
+const exampleClose = document.querySelector("#example-close");
+const exampleList = document.querySelector("#example-list");
 
 let previewUrl = null;
 let pdfUrl = null;
@@ -23,6 +27,7 @@ let cropImage = null;
 let cropBounds = null;
 let cropSelection = null;
 let cropInteraction = null;
+let selectedExampleFile = null;
 
 function setStatus(message, isError = false) {
     status.textContent = message;
@@ -32,14 +37,71 @@ function setStatus(message, isError = false) {
 const MM = 72 / 25.4;
 const A4_LANDSCAPE = [841.89, 595.28];
 
-imageInput.addEventListener("change", () => {
+function updateImageSelection() {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     croppedBlob = null;
-    previewUrl = imageInput.files[0] ? URL.createObjectURL(imageInput.files[0]) : null;
+    const file = selectedExampleFile || imageInput.files[0];
+    previewUrl = file ? URL.createObjectURL(file) : null;
     preview.src = previewUrl || "";
     preview.hidden = !previewUrl;
     adjustButton.hidden = !previewUrl;
+}
+
+imageInput.addEventListener("change", () => {
+    selectedExampleFile = null;
+    updateImageSelection();
 });
+
+selectExampleButton.addEventListener("click", async () => {
+    exampleList.textContent = "Loading...";
+    exampleDialog.showModal();
+    try {
+        const response = await fetch("assets/examples/examples.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error("Examples could not be loaded.");
+        const examples = await response.json();
+        exampleList.textContent = "";
+        if (!Array.isArray(examples) || examples.length === 0) {
+            exampleList.textContent = "No examples are available.";
+            return;
+        }
+        for (const filename of examples) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "example-option";
+            button.textContent = filename;
+            button.addEventListener("click", () => selectExample(filename));
+            exampleList.append(button);
+        }
+    } catch (error) {
+        exampleList.textContent = error instanceof Error ? error.message : "Examples could not be loaded.";
+    }
+});
+
+exampleClose.addEventListener("click", () => exampleDialog.close());
+
+async function selectExample(filename) {
+    try {
+        const response = await fetch(`assets/examples/${encodeURIComponent(filename)}`);
+        if (!response.ok) throw new Error("The example could not be loaded.");
+        const blob = await response.blob();
+        const file = new File([blob], filename, { type: blob.type || "image/jpeg" });
+        selectedExampleFile = file;
+        if (typeof DataTransfer === "function") {
+            try {
+                const transfer = new DataTransfer();
+                transfer.items.add(file);
+                imageInput.files = transfer.files;
+            } catch {
+                // selectedExampleFile keeps the example available where file assignment is unsupported.
+            }
+        }
+        updateImageSelection();
+        exampleDialog.close();
+    } catch (error) {
+        setStatus(error instanceof Error ? error.message : "The example could not be loaded.", true);
+        exampleDialog.close();
+    }
+}
 
 function loadImage(file) {
     return new Promise((resolve, reject) => {
@@ -283,7 +345,7 @@ cropCanvas.addEventListener("pointermove", (event) => {
 cropCanvas.addEventListener("pointerup", () => { cropInteraction = null; });
 
 async function openCropDialog() {
-    const source = croppedBlob || imageInput.files[0];
+    const source = croppedBlob || selectedExampleFile || imageInput.files[0];
     if (!source) return;
     cropImage = await loadImage(source);
     cropBounds = containedImageBounds(cropImage);
@@ -330,7 +392,7 @@ form.addEventListener("submit", async (event) => {
     setStatus("");
     result.hidden = true;
 
-    const file = croppedBlob || imageInput.files[0];
+    const file = croppedBlob || selectedExampleFile || imageInput.files[0];
     const pageStart = Number(document.querySelector("#page-start").value);
     const pageStop = Number(document.querySelector("#page-stop").value);
     const heightMm = Number(document.querySelector("#height").value);
@@ -369,7 +431,7 @@ form.addEventListener("submit", async (event) => {
         if (pdfUrl) URL.revokeObjectURL(pdfUrl);
         pdfUrl = URL.createObjectURL(blob);
         downloadLink.href = pdfUrl;
-        const sourceName = imageInput.files[0].name;
+        const sourceName = (selectedExampleFile || imageInput.files[0])?.name || file.name || "image";
         downloadLink.download = `${sourceName.replace(/\.[^.]+$/, "")}_faltmuster.pdf`;
         openLink.href = pdfUrl;
         result.hidden = false;
