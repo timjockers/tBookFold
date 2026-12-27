@@ -350,21 +350,26 @@ input[type="file"]::file-selector-button {
 
 .example-list {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 10px;
 }
 
 .example-option {
     width: 100%;
-    min-height: 44px;
-    padding: 10px 14px;
+    min-height: 220px;
+    padding: 0;
+    overflow: hidden;
     border: 1px solid #d0d5dd;
     border-radius: 9px;
     background: #fff;
-    color: #344054;
-    font: inherit;
-    font-weight: 700;
-    text-align: left;
     cursor: pointer;
+}
+
+.example-option img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
 }
 
 .example-option:hover,
