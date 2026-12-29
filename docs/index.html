@@ -4,14 +4,14 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>tBookFold</title>
-        <meta name="description" content="Create book-folding guides in your browser.">
+        <meta name="description" content="Create book-folding guides in your browser." data-i18n-content="metaDescription">
         <link rel="canonical" href="https://timjockers.github.io/tBookFold/">
 
-        <meta property="og:locale" content="en_US">
+        <meta property="og:locale" content="en_US" data-i18n-content="ogLocale">
         <meta property="og:site_name" content="tBookFold">
         <meta property="og:type" content="website">
         <meta property="og:title" content="tBookFold Web App">
-        <meta property="og:description" content="A web-based tool to create book-fold patterns.">
+        <meta property="og:description" content="A web-based tool to create book-fold patterns." data-i18n-content="ogDescription">
         <meta property="og:url" content="https://timjockers.github.io/tBookFold/">
 
         <link rel="stylesheet" href="style.css">
@@ -19,11 +19,12 @@
         <script src="script.js" defer></script>
     </head>
     <body>
+        <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language to German">DE</button>
         <a class="matching-stand-button"
            href="https://makerworld.com/en/models/3882706-tbookstand"
            target="_blank"
            rel="noopener noreferrer">
-            <span class="stand-button-default">3d print a matching stand</span>
+            <span class="stand-button-default" data-i18n="standButton">3d print a matching stand</span>
             <span class="stand-button-hover">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 28 28" aria-hidden="true">
                     <path d="M27.2867 2.68142L20.8492 0.160571L20.4386 0L20.0257 0.160571L13.9977 2.51861L7.96978 0.160571L7.56139 0L7.15188 0.160571L0.713275 2.68142L0 2.96102V25.0401L0.713275 25.3186L7.15188 27.8394L7.56139 28L7.97091 27.8394L14 25.4814L20.028 27.8394L20.4386 28L20.8492 27.8394L27.2867 25.3186L28 25.0401V2.96102L27.2867 2.68142ZM20.4386 1.20372L26.8772 3.7257V12.8356L20.4386 10.3158V1.20372ZM14.4095 13.8787L20.4386 11.5207L26.4677 13.8787L26.7748 13.9989L26.4677 14.119L20.4386 16.4771L14.4095 14.119L14.1024 13.9989L14.4095 13.8787ZM7.56139 1.20372L14 3.7257V12.8356L7.56139 10.3147V1.20372ZM1.53343 13.8787L7.56139 11.5207L13.5905 13.8787L13.8976 13.9989L13.5905 14.119L7.56139 16.4771L1.53343 14.119L1.22629 13.9989L1.53343 13.8787ZM1.12504 24.2732V15.1588L7.56365 17.6785V26.7895L1.12504 24.2732ZM14.0022 24.2732V15.1588L20.4409 17.6785V26.7895L14.0022 24.2732Z" fill="currentColor"/>
@@ -34,87 +35,87 @@
         <main class="app">
             <header>
                 <h1>tBookFold</h1>
-                <p>Create a landscape book-folding guide from an image.</p>
+                <p data-i18n="tagline">Create a landscape book-folding guide from an image.</p>
             </header>
 
             <form id="guide-form">
                 <div class="field">
-                    <label for="image">Image</label>
+                    <label for="image" data-i18n="image">Image</label>
                     <div class="image-actions">
                         <input id="image" name="image" type="file" accept="image/*">
-                        <button id="select-example" class="secondary-button" type="button">Select example</button>
+                        <button id="select-example" class="secondary-button" type="button" data-i18n="selectExample">Select example</button>
                     </div>
-                    <img id="preview" alt="Selected image preview" hidden>
-                    <button id="adjust-image" class="secondary-button" type="button" hidden>Adjust</button>
+                    <img id="preview" alt="Selected image preview" data-i18n-alt="previewAlt" hidden>
+                    <button id="adjust-image" class="secondary-button" type="button" data-i18n="adjust" hidden>Adjust</button>
                 </div>
 
                 <div class="grid">
                     <div class="field">
-                        <label for="page-start">First page</label>
+                        <label for="page-start" data-i18n="firstPage">First page</label>
                         <input id="page-start" name="pageStart" type="number" min="1" step="1" value="1" required>
                     </div>
                     <div class="field">
-                        <label for="page-stop">Last page</label>
+                        <label for="page-stop" data-i18n="lastPage">Last page</label>
                         <input id="page-stop" name="pageStop" type="number" min="1" step="1" value="500" required>
                     </div>
                     <div class="field">
-                        <label for="height">Book height (mm)</label>
+                        <label for="height" data-i18n="bookHeight">Book height (mm)</label>
                         <input id="height" name="heightMm" type="number" min="0.1" step="0.1" value="200" required>
                     </div>
                 </div>
 
-                <p class="hint">The image is mapped across odd-numbered pages. A 5 mm bar represents each page, with 2 mm between bars.</p>
-                <button id="create" type="submit">Create PDF</button>
+                <p class="hint" data-i18n="hint">The image is mapped across odd-numbered pages. A 5 mm bar represents each page, with 2 mm between bars.</p>
+                <button id="create" type="submit" data-i18n="createPdf">Create PDF</button>
                 <p id="status" role="status" aria-live="polite"></p>
             </form>
 
             <section id="result" hidden>
-                <a id="download" download>Download PDF</a>
-                <a id="open" target="_blank" rel="noopener">Open PDF</a>
+                <a id="download" download data-i18n="downloadPdf">Download PDF</a>
+                <a id="open" target="_blank" rel="noopener" data-i18n="openPdf">Open PDF</a>
             </section>
         </main>
         <footer class="site-footer">
             <a href="https://github.com/timjockers/tBookFold"
                target="_blank"
                rel="noopener noreferrer"
-               aria-label="View the tBookFold codebase on GitHub">
+               aria-label="View the tBookFold codebase on GitHub" data-i18n-aria-label="githubLabel">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 96" fill="currentColor" aria-hidden="true">
                     <path d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.4 46.705 2.443.458 3.331-.106 3.331-2.37 0-1.165-.043-4.248-.066-8.337-13.59 2.978-16.459-6.6-16.459-6.6-2.223-5.695-5.425-7.21-5.425-7.21-4.434-3.057.336-2.997.336-2.997 4.904.348 7.486 5.082 7.486 5.082 4.358 7.518 11.425 5.347 14.208 4.09.444-3.18 1.708-5.35 3.104-6.582-10.85-1.243-22.257-5.466-22.257-24.346 0-5.378 1.905-9.773 5.037-13.216-.504-1.243-2.182-6.256.48-13.03 0 0 4.107-1.327 13.46 5.054a46.46 46.46 0 0112.222-1.658c4.143.02 8.318.564 12.23 1.658 9.343-6.38 13.442-5.053 13.442-5.053 2.669 6.773.992 11.787.488 13.03 3.139 3.443 5.029 7.838 5.029 13.216 0 18.93-11.425 23.087-22.31 24.304 1.755 1.526 3.32 4.526 3.32 9.125 0 6.59-.06 11.903-.06 13.52 0 2.28.874 2.86 3.348 2.366C83.994 89.37 98 70.943 98 49.217 98 22 76.151 0 48.854 0z"/>
                 </svg>
-                <span>Codebase</span>
+                <span data-i18n="codebase">Codebase</span>
             </a>
             <span class="site-footer-copyright">© Tim Jockers</span>
             <a href="https://timjockers.github.io/"
                target="_blank"
                rel="noopener noreferrer"
-               aria-label="Visit timjockers.github.io project homepage and documentation">
+               aria-label="Visit timjockers.github.io project homepage and documentation" data-i18n-aria-label="homepageLabel">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3 11.5 12 4l9 7.5"/>
                     <path d="M5 10v10h14V10"/>
                     <path d="M9 20v-6h6v6"/>
                 </svg>
-                <span>Homepage</span>
+                <span data-i18n="homepage">Homepage</span>
             </a>
         </footer>
         <dialog id="crop-dialog" aria-labelledby="crop-title">
             <div class="crop-dialog-content">
                 <div class="crop-dialog-header">
-                    <h2 id="crop-title">Adjust image</h2>
-                    <button id="crop-close" class="icon-button" type="button" aria-label="Close">×</button>
+                    <h2 id="crop-title" data-i18n="adjustImage">Adjust image</h2>
+                    <button id="crop-close" class="icon-button" type="button" aria-label="Close" data-i18n-aria-label="close">×</button>
                 </div>
-                <p>Drag the crop area or use a corner handle to resize it.</p>
+                <p data-i18n="cropInstructions">Drag the crop area or use a corner handle to resize it.</p>
                 <canvas id="crop-canvas" width="800" height="500"></canvas>
                 <div class="crop-dialog-actions">
-                    <button id="crop-cancel" class="secondary-button" type="button">Cancel</button>
-                    <button id="crop-apply" type="button">Apply crop</button>
+                    <button id="crop-cancel" class="secondary-button" type="button" data-i18n="cancel">Cancel</button>
+                    <button id="crop-apply" type="button" data-i18n="applyCrop">Apply crop</button>
                 </div>
             </div>
         </dialog>
         <dialog id="example-dialog" aria-labelledby="example-title">
             <div class="example-dialog-content">
                 <div class="example-dialog-header">
-                    <h2 id="example-title">Select an example</h2>
-                    <button id="example-close" class="icon-button" type="button" aria-label="Close">×</button>
+                    <h2 id="example-title" data-i18n="selectExample">Select an example</h2>
+                    <button id="example-close" class="icon-button" type="button" aria-label="Close" data-i18n-aria-label="close">×</button>
                 </div>
                 <div id="example-list" class="example-list" aria-live="polite"></div>
             </div>
