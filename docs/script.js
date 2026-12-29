@@ -19,6 +19,132 @@ const selectExampleButton = document.querySelector("#select-example");
 const exampleDialog = document.querySelector("#example-dialog");
 const exampleClose = document.querySelector("#example-close");
 const exampleList = document.querySelector("#example-list");
+const languageToggle = document.querySelector("#language-toggle");
+
+const translations = {
+    en: {
+        metaDescription: "Create book-folding guides in your browser.",
+        ogLocale: "en_US",
+        ogDescription: "A web-based tool to create book-fold patterns.",
+        standButton: "3d print a matching stand",
+        tagline: "Create a landscape book-folding guide from an image.",
+        image: "Image",
+        selectExample: "Select example",
+        previewAlt: "Selected image preview",
+        adjust: "Adjust",
+        firstPage: "First page",
+        lastPage: "Last page",
+        bookHeight: "Book height (mm)",
+        hint: "The image is mapped across odd-numbered pages. A 5 mm bar represents each page, with 2 mm between bars.",
+        createPdf: "Create PDF",
+        downloadPdf: "Download PDF",
+        openPdf: "Open PDF",
+        githubLabel: "View the tBookFold codebase on GitHub",
+        codebase: "Codebase",
+        homepageLabel: "Visit timjockers.github.io project homepage and documentation",
+        homepage: "Homepage",
+        adjustImage: "Adjust image",
+        close: "Close",
+        cropInstructions: "Drag the crop area or use a corner handle to resize it.",
+        cancel: "Cancel",
+        applyCrop: "Apply crop",
+        loading: "Loading...",
+        examplesUnavailable: "No examples are available.",
+        exampleLoadError: "Examples could not be loaded.",
+        selectExampleLabel: "Select example",
+        exampleCouldNotLoad: "The example could not be loaded.",
+        imageReadError: "The selected file could not be read as an image.",
+        selectImageError: "Please select an image.",
+        pageRangeError: "Page start and stop must be positive, ordered integers.",
+        heightError: "Book height must be greater than zero.",
+        oddPageError: "The page range must include at least one odd page.",
+        libraryLoading: "PDF library is still loading. Please try again.",
+        creating: "Creating...",
+        pdfCreated: "PDF created.",
+        createPdfError: "Unable to create the PDF.",
+        languageLabel: "Switch language to German",
+        pdfFilenameSuffix: "folding_pattern"
+    },
+    de: {
+        metaDescription: "Erstelle Buchfalten-Anleitungen direkt im Browser.",
+        ogLocale: "de_DE",
+        ogDescription: "Ein webbasiertes Werkzeug zum Erstellen von Buchfaltmustern.",
+        standButton: "Passenden Buchständer 3D-drucken",
+        tagline: "Erstelle eine Buchfalten-Anleitung im Querformat aus einem Bild.",
+        image: "Bild",
+        selectExample: "Beispiel auswählen",
+        previewAlt: "Vorschau des ausgewählten Bildes",
+        adjust: "Zuschneiden",
+        firstPage: "Erste Seite",
+        lastPage: "Letzte Seite",
+        bookHeight: "Buchhöhe (mm)",
+        hint: "Das Bild wird auf ungerade Seiten verteilt. Ein 5-mm-Balken stellt jeweils eine Seite dar; zwischen den Balken liegen 2 mm.",
+        createPdf: "PDF erstellen",
+        downloadPdf: "PDF herunterladen",
+        openPdf: "PDF öffnen",
+        githubLabel: "tBookFold-Quellcode auf GitHub ansehen",
+        codebase: "Quellcode",
+        homepageLabel: "Projekt-Startseite und Dokumentation auf timjockers.github.io besuchen",
+        homepage: "Startseite",
+        adjustImage: "Bild zuschneiden",
+        close: "Schließen",
+        cropInstructions: "Ziehe den Zuschneidebereich oder passe ihn an einer Ecke an.",
+        cancel: "Abbrechen",
+        applyCrop: "Zuschnitt übernehmen",
+        loading: "Wird geladen...",
+        examplesUnavailable: "Es sind keine Beispiele verfügbar.",
+        exampleLoadError: "Die Beispiele konnten nicht geladen werden.",
+        selectExampleLabel: "Beispiel auswählen",
+        exampleCouldNotLoad: "Das Beispiel konnte nicht geladen werden.",
+        imageReadError: "Die ausgewählte Datei konnte nicht als Bild gelesen werden.",
+        selectImageError: "Bitte wähle ein Bild aus.",
+        pageRangeError: "Start- und Endseite müssen positive ganze Zahlen sein, und die Startseite darf nicht nach der Endseite liegen.",
+        heightError: "Die Buchhöhe muss größer als null sein.",
+        oddPageError: "Der Seitenbereich muss mindestens eine ungerade Seite enthalten.",
+        libraryLoading: "Die PDF-Bibliothek wird noch geladen. Bitte versuche es erneut.",
+        creating: "PDF wird erstellt...",
+        pdfCreated: "PDF erstellt.",
+        createPdfError: "Das PDF konnte nicht erstellt werden.",
+        languageLabel: "Sprache auf Englisch umstellen",
+        pdfFilenameSuffix: "Faltmuster"
+    }
+};
+
+let language = localStorage.getItem("preferredLanguage") === "de" ? "de" : "en";
+let currentStatusKey = null;
+let isCreating = false;
+
+function translate(key) {
+    return translations[language][key];
+}
+
+function applyLanguage() {
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = translate(element.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        element.alt = translate(element.dataset.i18nAlt);
+    });
+    document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+        element.content = translate(element.dataset.i18nContent);
+    });
+    if (currentStatusKey) status.textContent = translate(currentStatusKey);
+    createButton.textContent = translate(isCreating ? "creating" : "createPdf");
+    languageToggle.textContent = language === "en" ? "DE" : "EN";
+    languageToggle.setAttribute("aria-label", translate("languageLabel"));
+}
+
+languageToggle.addEventListener("click", () => {
+    language = language === "en" ? "de" : "en";
+    localStorage.setItem("preferredLanguage", language);
+    applyLanguage();
+});
+
+applyLanguage();
 
 let previewUrl = null;
 let pdfUrl = null;
@@ -32,6 +158,12 @@ let selectedExampleFile = null;
 function setStatus(message, isError = false) {
     status.textContent = message;
     status.classList.toggle("error", isError);
+    currentStatusKey = null;
+}
+
+function setTranslatedStatus(key, isError = false) {
+    setStatus(translate(key), isError);
+    currentStatusKey = key;
 }
 
 const MM = 72 / 25.4;
@@ -53,22 +185,22 @@ imageInput.addEventListener("change", () => {
 });
 
 selectExampleButton.addEventListener("click", async () => {
-    exampleList.textContent = "Loading...";
+    exampleList.textContent = translate("loading");
     exampleDialog.showModal();
     try {
         const response = await fetch("assets/examples/examples.json", { cache: "no-cache" });
-        if (!response.ok) throw new Error("Examples could not be loaded.");
+        if (!response.ok) throw new Error(translate("exampleLoadError"));
         const examples = await response.json();
         exampleList.textContent = "";
         if (!Array.isArray(examples) || examples.length === 0) {
-            exampleList.textContent = "No examples are available.";
+            exampleList.textContent = translate("examplesUnavailable");
             return;
         }
         for (const filename of examples) {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "example-option";
-            button.setAttribute("aria-label", "Select example");
+            button.setAttribute("aria-label", translate("selectExampleLabel"));
             const image = document.createElement("img");
             image.src = `assets/examples/${encodeURIComponent(filename)}`;
             image.alt = "";
@@ -77,7 +209,7 @@ selectExampleButton.addEventListener("click", async () => {
             exampleList.append(button);
         }
     } catch (error) {
-        exampleList.textContent = error instanceof Error ? error.message : "Examples could not be loaded.";
+        exampleList.textContent = error instanceof Error ? error.message : translate("exampleLoadError");
     }
 });
 
@@ -86,7 +218,7 @@ exampleClose.addEventListener("click", () => exampleDialog.close());
 async function selectExample(filename) {
     try {
         const response = await fetch(`assets/examples/${encodeURIComponent(filename)}`);
-        if (!response.ok) throw new Error("The example could not be loaded.");
+        if (!response.ok) throw new Error(translate("exampleCouldNotLoad"));
         const blob = await response.blob();
         const file = new File([blob], filename, { type: blob.type || "image/jpeg" });
         selectedExampleFile = file;
@@ -102,7 +234,7 @@ async function selectExample(filename) {
         updateImageSelection();
         exampleDialog.close();
     } catch (error) {
-        setStatus(error instanceof Error ? error.message : "The example could not be loaded.", true);
+        setStatus(error instanceof Error ? error.message : translate("exampleCouldNotLoad"), true);
         exampleDialog.close();
     }
 }
@@ -117,7 +249,7 @@ function loadImage(file) {
         };
         image.onerror = () => {
             URL.revokeObjectURL(url);
-            reject(new Error("The selected file could not be read as an image."));
+            reject(new Error(translate("imageReadError")));
         };
         image.src = url;
     });
@@ -402,31 +534,32 @@ form.addEventListener("submit", async (event) => {
     const heightMm = Number(document.querySelector("#height").value);
 
     if (!file) {
-        setStatus("Please select an image.", true);
+        setTranslatedStatus("selectImageError", true);
         return;
     }
     if (!Number.isInteger(pageStart) || pageStart < 1 || !Number.isInteger(pageStop) || pageStop < pageStart) {
-        setStatus("Page start and stop must be positive, ordered integers.", true);
+        setTranslatedStatus("pageRangeError", true);
         return;
     }
     if (!(heightMm > 0)) {
-        setStatus("Book height must be greater than zero.", true);
+        setTranslatedStatus("heightError", true);
         return;
     }
 
     const pageNumbers = oddPageNumbers(pageStart, pageStop);
     if (!pageNumbers.length) {
-        setStatus("The page range must include at least one odd page.", true);
+        setTranslatedStatus("oddPageError", true);
         return;
     }
 
     if (!window.jspdf) {
-        setStatus("PDF library is still loading. Please try again.", true);
+        setTranslatedStatus("libraryLoading", true);
         return;
     }
 
     createButton.disabled = true;
-    createButton.textContent = "Creating...";
+    isCreating = true;
+    createButton.textContent = translate("creating");
 
     try {
         const image = await loadImage(file);
@@ -436,14 +569,15 @@ form.addEventListener("submit", async (event) => {
         pdfUrl = URL.createObjectURL(blob);
         downloadLink.href = pdfUrl;
         const sourceName = (selectedExampleFile || imageInput.files[0])?.name || file.name || "image";
-        downloadLink.download = `${sourceName.replace(/\.[^.]+$/, "")}_faltmuster.pdf`;
+        downloadLink.download = `${sourceName.replace(/\.[^.]+$/, "")}_${translate("pdfFilenameSuffix")}.pdf`;
         openLink.href = pdfUrl;
         result.hidden = false;
-        setStatus("PDF created.");
+        setTranslatedStatus("pdfCreated");
     } catch (error) {
-        setStatus(error instanceof Error ? error.message : "Unable to create the PDF.", true);
+        setStatus(error instanceof Error ? error.message : translate("createPdfError"), true);
     } finally {
+        isCreating = false;
         createButton.disabled = false;
-        createButton.textContent = "Create PDF";
+        createButton.textContent = translate("createPdf");
     }
 });
