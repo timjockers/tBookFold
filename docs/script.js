@@ -52,6 +52,7 @@ const translations = {
         examplesUnavailable: "No examples are available.",
         exampleLoadError: "Examples could not be loaded.",
         selectExampleLabel: "Select example",
+        exampleRangeLabel: "Pages {from}-{to}",
         exampleCouldNotLoad: "The example could not be loaded.",
         imageReadError: "The selected file could not be read as an image.",
         selectImageError: "Please select an image.",
@@ -95,6 +96,7 @@ const translations = {
         examplesUnavailable: "Es sind keine Beispiele verfügbar.",
         exampleLoadError: "Die Beispiele konnten nicht geladen werden.",
         selectExampleLabel: "Beispiel auswählen",
+        exampleRangeLabel: "Seiten {from}-{to}",
         exampleCouldNotLoad: "Das Beispiel konnte nicht geladen werden.",
         imageReadError: "Die ausgewählte Datei konnte nicht als Bild gelesen werden.",
         selectImageError: "Bitte wähle ein Bild aus.",
@@ -196,16 +198,23 @@ selectExampleButton.addEventListener("click", async () => {
             exampleList.textContent = translate("examplesUnavailable");
             return;
         }
-        for (const filename of examples) {
+        for (const example of examples) {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "example-option";
-            button.setAttribute("aria-label", translate("selectExampleLabel"));
+            const rangeLabel = translate("exampleRangeLabel")
+                .replace("{from}", example.from)
+                .replace("{to}", example.to);
+            button.setAttribute("aria-label", `${translate("selectExampleLabel")}: ${rangeLabel}`);
             const image = document.createElement("img");
-            image.src = `assets/examples/${encodeURIComponent(filename)}`;
+            image.src = `assets/examples/${encodeURIComponent(example.filename)}`;
             image.alt = "";
-            button.append(image);
-            button.addEventListener("click", () => selectExample(filename));
+            const badge = document.createElement("span");
+            badge.className = "example-range-badge";
+            badge.textContent = `${example.from}-${example.to}`;
+            badge.setAttribute("aria-hidden", "true");
+            button.append(image, badge);
+            button.addEventListener("click", () => selectExample(example));
             exampleList.append(button);
         }
     } catch (error) {
@@ -215,12 +224,12 @@ selectExampleButton.addEventListener("click", async () => {
 
 exampleClose.addEventListener("click", () => exampleDialog.close());
 
-async function selectExample(filename) {
+async function selectExample(example) {
     try {
-        const response = await fetch(`assets/examples/${encodeURIComponent(filename)}`);
+        const response = await fetch(`assets/examples/${encodeURIComponent(example.filename)}`);
         if (!response.ok) throw new Error(translate("exampleCouldNotLoad"));
         const blob = await response.blob();
-        const file = new File([blob], filename, { type: blob.type || "image/jpeg" });
+        const file = new File([blob], example.filename, { type: blob.type || "image/jpeg" });
         selectedExampleFile = file;
         if (typeof DataTransfer === "function") {
             try {
@@ -231,6 +240,8 @@ async function selectExample(filename) {
                 // selectedExampleFile keeps the example available where file assignment is unsupported.
             }
         }
+        document.querySelector("#page-start").value = example.from;
+        document.querySelector("#page-stop").value = example.to;
         updateImageSelection();
         exampleDialog.close();
     } catch (error) {
