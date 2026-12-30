@@ -1,4 +1,12 @@
 [
-    "ornament.jpg",
-    "home.jpg"
+    {
+        "filename": "ornament.jpg",
+        "from": 400,
+        "to": 600
+    },
+    {
+        "filename": "home.jpg",
+        "from": 500,
+        "to": 700
+    }
 ]
