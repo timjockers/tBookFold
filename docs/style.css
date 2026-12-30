@@ -383,6 +383,7 @@ input[type="file"]::file-selector-button {
 }
 
 .example-option {
+    position: relative;
     width: 100%;
     min-height: 220px;
     padding: 0;
@@ -398,6 +399,20 @@ input[type="file"]::file-selector-button {
     width: 100%;
     height: 220px;
     object-fit: contain;
+}
+
+.example-range-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgb(23 32 51 / 88%);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgb(23 32 51 / 20%);
 }
 
 .example-option:hover,
