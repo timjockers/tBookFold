@@ -70,7 +70,7 @@ const translations = {
         metaDescription: "Erstelle Buchfalten-Anleitungen direkt im Browser.",
         ogLocale: "de_DE",
         ogDescription: "Ein webbasiertes Werkzeug zum Erstellen von Buchfaltmustern.",
-        standButton: "Passenden Buchständer 3D-drucken",
+        standButton: "Buchständer 3D-drucken",
         tagline: "Erstelle eine Buchfalten-Anleitung im Querformat aus einem Bild.",
         image: "Bild",
         selectExample: "Beispiel auswählen",
