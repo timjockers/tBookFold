@@ -250,8 +250,10 @@ async function selectExample(example) {
                 // selectedExampleFile keeps the example available where file assignment is unsupported.
             }
         }
-        document.querySelector("#page-start").value = example.from;
-        document.querySelector("#page-stop").value = example.to;
+        const pageStart = 5;
+        const recommendedPages = Math.round((example.from + example.to) / 2);
+        document.querySelector("#page-start").value = pageStart;
+        document.querySelector("#page-stop").value = pageStart + recommendedPages;
         updateImageSelection();
         exampleDialog.close();
     } catch (error) {
