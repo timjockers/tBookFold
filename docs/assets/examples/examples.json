@@ -1,4 +1,9 @@
-[
+[   
+    {
+        "filename": "heart.jpg",
+        "from": 150,
+        "to": 300
+    },
     {
         "filename": "ornament.jpg",
         "from": 350,
